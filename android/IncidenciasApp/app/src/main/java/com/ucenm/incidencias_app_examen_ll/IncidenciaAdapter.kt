@@ -29,9 +29,9 @@ class IncidenciaAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = items[position]
         with(holder.binding) {
-            tvItemTitulo.text = item.titulo
-            tvItemDescripcion.text = item.descripcion
-            tvItemEstado.text = "Estado: ${item.estado}"
+            tvItemTitulo.text = item.titulo.orEmpty()
+            tvItemDescripcion.text = item.descripcion.orEmpty()
+            tvItemEstado.text = "Estado: ${item.estado.orEmpty()}"
 
             btnEditarItem.setOnClickListener { onEditClick(item) }
             btnEstadoItem.setOnClickListener { onStatusClick(item) }

@@ -10,14 +10,14 @@ import retrofit2.http.*
 import java.util.concurrent.TimeUnit
 
 data class LoginRequest(val email: String, val password: String)
-data class LoginResponse(val token: String, val expiresAtUtc: String, val email: String)
+data class LoginResponse(val token: String?, val expiresAtUtc: String?, val email: String?)
 
 data class IncidenciaDto(
     val id: Int,
-    val titulo: String,
-    val descripcion: String,
-    val estado: String,
-    val fechaCreacion: String
+    val titulo: String?,
+    val descripcion: String?,
+    val estado: String?,
+    val fechaCreacion: String?
 )
 
 data class CreateIncidenciaRequest(
@@ -67,6 +67,41 @@ object ApiClient {
         tokenProvider = provider
     }
 
+    private fun sanitizeUrl(input: String?): String {
+        if (input.isNullOrBlank()) return "http://10.0.2.2:5080/"
+        var cleaned = input.trim()
+
+        val markdownMatcher = Regex("\\[.*?\\]\\((.*?)\\)").find(cleaned)
+        if (markdownMatcher != null) {
+            cleaned = markdownMatcher.groupValues[1]
+        }
+
+        cleaned = cleaned
+            .replace("[", "")
+            .replace("]", "")
+            .replace("(", "")
+            .replace(")", "")
+            .replace("\"", "")
+            .replace("'", "")
+            .trim()
+
+        if (cleaned.contains(" ")) {
+            cleaned = cleaned.substringBefore(" ")
+        }
+
+        if (cleaned.isBlank()) return "http://10.0.2.2:5080/"
+
+        if (!cleaned.startsWith("http://", ignoreCase = true) && !cleaned.startsWith("https://", ignoreCase = true)) {
+            cleaned = "http://$cleaned"
+        }
+
+        if (!cleaned.endsWith("/")) {
+            cleaned = "$cleaned/"
+        }
+
+        return cleaned
+    }
+
     fun create(baseUrl: String): IncidenciasApiService {
         val authInterceptor = Interceptor { chain ->
             val original = chain.request()
@@ -91,7 +126,7 @@ object ApiClient {
             .readTimeout(15, TimeUnit.SECONDS)
             .build()
 
-        val normalizedUrl = if (baseUrl.endsWith("/")) baseUrl else "$baseUrl/"
+        val normalizedUrl = sanitizeUrl(baseUrl)
 
         return Retrofit.Builder()
             .baseUrl(normalizedUrl)

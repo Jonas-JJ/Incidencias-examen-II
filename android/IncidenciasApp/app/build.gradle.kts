@@ -4,12 +4,12 @@
 
 android {
     namespace = "com.ucenm.incidencias_app_examen_ll"
-    compileSdk = 35
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.ucenm.incidencias_app_examen_ll"
         minSdk = 24
-        targetSdk = 35
+        targetSdk = 37
         versionCode = 1
         versionName = "1.0"
     }

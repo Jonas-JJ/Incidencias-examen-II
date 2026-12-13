@@ -1,5 +1,6 @@
 ﻿package com.ucenm.incidencias_app_examen_ll
 
+import android.R
 import android.os.Bundle
 import android.view.View
 import android.widget.ArrayAdapter
@@ -23,34 +24,51 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityMainBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+        try {
+            binding = ActivityMainBinding.inflate(layoutInflater)
+            setContentView(binding.root)
 
-        tokenManager = TokenManager(this)
-        ApiClient.configureTokenProvider { tokenManager.getToken() }
-        api = ApiClient.create(tokenManager.getBaseUrl())
+            tokenManager = TokenManager(this)
+            ApiClient.configureTokenProvider { tokenManager.getToken() }
+            api = ApiClient.create(tokenManager.getBaseUrl())
 
-        binding.etBaseUrl.setText(tokenManager.getBaseUrl())
+            binding.etBaseUrl.setText(tokenManager.getBaseUrl())
 
-        val spinnerAdapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, estados)
-        binding.spEstadoForm.adapter = spinnerAdapter
+            val spinnerAdapter = ArrayAdapter(this, R.layout.simple_spinner_dropdown_item, estados)
+            binding.spEstadoForm.adapter = spinnerAdapter
 
-        adapter = IncidenciaAdapter(
-            items = emptyList(),
-            onEditClick = { item -> startEditing(item) },
-            onStatusClick = { item -> showChangeStatusDialog(item) },
-            onDeleteClick = { item -> confirmDelete(item) }
-        )
-        binding.rvIncidencias.layoutManager = LinearLayoutManager(this)
-        binding.rvIncidencias.adapter = adapter
+            adapter = IncidenciaAdapter(
+                items = emptyList(),
+                onEditClick = { item -> startEditing(item) },
+                onStatusClick = { item -> showChangeStatusDialog(item) },
+                onDeleteClick = { item -> confirmDelete(item) }
+            )
+            binding.rvIncidencias.layoutManager = LinearLayoutManager(this)
+            binding.rvIncidencias.adapter = adapter
 
-        setupListeners()
+            setupListeners()
 
-        if (!tokenManager.getToken().isNullOrBlank()) {
-            showCrudSection()
-            loadIncidencias()
-        } else {
-            showLoginSection()
+            if (!tokenManager.getToken().isNullOrBlank()) {
+                showCrudSection()
+                loadIncidencias()
+            } else {
+                showLoginSection()
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            try {
+                if (!::binding.isInitialized) {
+                    binding = ActivityMainBinding.inflate(layoutInflater)
+                    setContentView(binding.root)
+                }
+                if (!::tokenManager.isInitialized) {
+                    tokenManager = TokenManager(this)
+                }
+                showLoginSection()
+                showBanner("Advertencia de inicio: ${e.localizedMessage ?: e.javaClass.simpleName}")
+            } catch (inner: Exception) {
+                inner.printStackTrace()
+            }
         }
     }
 
@@ -76,10 +94,10 @@ class MainActivity : AppCompatActivity() {
                 setLoading(true, "Iniciando sesion...")
                 when (val result = safeApiCall { api.login(LoginRequest(email, password)) }) {
                     is ApiResult.Success -> {
-                        tokenManager.saveSession(result.data.token, result.data.email)
+                        tokenManager.saveSession(result.data.token.orEmpty(), result.data.email.orEmpty())
                         setLoading(false)
                         showCrudSection()
-                        showBanner("Sesion iniciada como ${result.data.email}.")
+                        showBanner("Sesion iniciada como ${result.data.email.orEmpty()}.")
                         loadIncidencias()
                     }
                     is ApiResult.ValidationError -> {

@@ -29,7 +29,7 @@ suspend fun <T> safeApiCall(call: suspend () -> Response<T>): ApiResult<T> {
             else -> ApiResult.HttpError(response.code(), "Error HTTP ${response.code()}.")
         }
     } catch (_: IOException) {
-        ApiResult.NetworkError("Sin conexion con el servidor. Verifica la URL y la red.")
+        ApiResult.NetworkError("No se pudo conectar al servidor en el puerto 5080. Asegúrate de que la API esté encendida y ejecutándose.")
     } catch (e: Exception) {
         ApiResult.NetworkError("Error inesperado: ${e.localizedMessage ?: "desconocido"}")
     }

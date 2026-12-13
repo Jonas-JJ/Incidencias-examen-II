@@ -23,10 +23,48 @@ class TokenManager(context: Context) {
             .apply()
     }
 
-    fun getBaseUrl(): String = prefs.getString("base_url", "http://10.0.2.2:5080/") ?: "http://10.0.2.2:5080/"
+    private fun sanitizeUrl(input: String?): String {
+        if (input.isNullOrBlank()) return "http://10.0.2.2:5080/"
+        var cleaned = input.trim()
+
+        val markdownMatcher = Regex("\\[.*?\\]\\((.*?)\\)").find(cleaned)
+        if (markdownMatcher != null) {
+            cleaned = markdownMatcher.groupValues[1]
+        }
+
+        cleaned = cleaned
+            .replace("[", "")
+            .replace("]", "")
+            .replace("(", "")
+            .replace(")", "")
+            .replace("\"", "")
+            .replace("'", "")
+            .trim()
+
+        if (cleaned.contains(" ")) {
+            cleaned = cleaned.substringBefore(" ")
+        }
+
+        if (cleaned.isBlank()) return "http://10.0.2.2:5080/"
+
+        if (!cleaned.startsWith("http://", ignoreCase = true) && !cleaned.startsWith("https://", ignoreCase = true)) {
+            cleaned = "http://$cleaned"
+        }
+
+        if (!cleaned.endsWith("/")) {
+            cleaned = "$cleaned/"
+        }
+
+        return cleaned
+    }
+
+    fun getBaseUrl(): String {
+        val saved = prefs.getString("base_url", "http://10.0.2.2:5080/")
+        return sanitizeUrl(saved)
+    }
 
     fun saveBaseUrl(url: String) {
-        val normalized = if (url.trim().endsWith("/")) url.trim() else "${url.trim()}/"
-        prefs.edit().putString("base_url", normalized).apply()
+        val sanitized = sanitizeUrl(url)
+        prefs.edit().putString("base_url", sanitized).apply()
     }
 }
