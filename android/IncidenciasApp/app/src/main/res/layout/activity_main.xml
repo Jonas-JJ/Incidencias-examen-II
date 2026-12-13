@@ -18,9 +18,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
+        android:background="#E8EEF5"
         android:padding="10dp"
         android:textColor="#111111"
-        android:background="#E8EEF5"
         android:visibility="gone" />
 
     <ProgressBar
@@ -32,7 +32,6 @@
         android:indeterminate="true"
         android:visibility="gone" />
 
-    <!-- Sección de Login -->
     <LinearLayout
         android:id="@+id/layoutLogin"
         android:layout_width="match_parent"
@@ -56,7 +55,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:hint="Correo electrónico">
+            android:hint="Correo electronico">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etEmail"
@@ -69,7 +68,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:hint="Contraseña">
+            android:hint="Contrasena">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etPassword"
@@ -83,16 +82,15 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="Iniciar sesión" />
+            android:text="Iniciar sesion" />
     </LinearLayout>
 
-    <!-- Sección CRUD de Incidencias -->
     <LinearLayout
         android:id="@+id/layoutCrud"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
         android:layout_marginTop="8dp"
+        android:layout_weight="1"
         android:orientation="vertical"
         android:visibility="gone">
 
@@ -107,7 +105,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Sesión activa"
+                android:text="Sesion activa"
                 android:textSize="13sp" />
 
             <Button
@@ -115,13 +113,13 @@
                 style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Cerrar sesión" />
+                android:text="Cerrar sesion" />
         </LinearLayout>
 
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Título (obligatorio)">
+            android:hint="Titulo (obligatorio)">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etTitulo"
@@ -133,7 +131,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:hint="Descripción (obligatoria)">
+            android:hint="Descripcion (obligatoria)">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etDescripcion"

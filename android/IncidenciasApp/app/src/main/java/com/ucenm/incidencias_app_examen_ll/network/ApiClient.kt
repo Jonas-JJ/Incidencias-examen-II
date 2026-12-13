@@ -1,4 +1,4 @@
-﻿package com.example.incidenciasapp.network
+﻿package com.ucenm.incidencias_app_examen_ll.network
 
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient

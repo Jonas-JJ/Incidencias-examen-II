@@ -1,10 +1,10 @@
-﻿package com.example.incidenciasapp
+﻿package com.ucenm.incidencias_app_examen_ll
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.example.incidenciasapp.databinding.ItemIncidenciaBinding
-import com.example.incidenciasapp.network.IncidenciaDto
+import com.ucenm.incidencias_app_examen_ll.databinding.ItemIncidenciaBinding
+import com.ucenm.incidencias_app_examen_ll.network.IncidenciaDto
 
 class IncidenciaAdapter(
     private var items: List<IncidenciaDto>,

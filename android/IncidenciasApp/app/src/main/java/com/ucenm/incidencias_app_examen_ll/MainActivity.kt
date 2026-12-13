@@ -1,4 +1,4 @@
-﻿package com.example.incidenciasapp
+﻿package com.ucenm.incidencias_app_examen_ll
 
 import android.os.Bundle
 import android.view.View
@@ -6,9 +6,9 @@ import android.widget.ArrayAdapter
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.incidenciasapp.databinding.ActivityMainBinding
-import com.example.incidenciasapp.network.*
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.ucenm.incidencias_app_examen_ll.databinding.ActivityMainBinding
+import com.ucenm.incidencias_app_examen_ll.network.*
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
@@ -65,7 +65,7 @@ class MainActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
             if (email.isBlank() || password.isBlank()) {
-                showBanner("Ingresa correo y contraseña para iniciar sesión.")
+                showBanner("Ingresa correo y contrasena para iniciar sesion.")
                 return@setOnClickListener
             }
 
@@ -73,26 +73,26 @@ class MainActivity : AppCompatActivity() {
             api = ApiClient.create(tokenManager.getBaseUrl())
 
             lifecycleScope.launch {
-                setLoading(true, "Iniciando sesión...")
+                setLoading(true, "Iniciando sesion...")
                 when (val result = safeApiCall { api.login(LoginRequest(email, password)) }) {
                     is ApiResult.Success -> {
                         tokenManager.saveSession(result.data.token, result.data.email)
                         setLoading(false)
                         showCrudSection()
-                        showBanner("Sesión iniciada como ${result.data.email}.")
+                        showBanner("Sesion iniciada como ${result.data.email}.")
                         loadIncidencias()
                     }
                     is ApiResult.ValidationError -> {
                         setLoading(false)
-                        showBanner("Validación: ${result.message}")
+                        showBanner("Validacion: ${result.message}")
                     }
                     is ApiResult.SessionExpired -> {
                         setLoading(false)
-                        showBanner("Credenciales inválidas (401).")
+                        showBanner("Credenciales invalidas (401).")
                     }
                     is ApiResult.NetworkError -> {
                         setLoading(false)
-                        showBanner("Error de conexión: ${result.message}")
+                        showBanner("Error de conexion: ${result.message}")
                     }
                     is ApiResult.HttpError -> {
                         setLoading(false)
@@ -106,7 +106,7 @@ class MainActivity : AppCompatActivity() {
             tokenManager.clearSession()
             clearForm()
             showLoginSection()
-            showBanner("Sesión cerrada.")
+            showBanner("Sesion cerrada.")
         }
 
         binding.btnGuardarIncidencia.setOnClickListener {
@@ -115,7 +115,7 @@ class MainActivity : AppCompatActivity() {
             val estado = binding.spEstadoForm.selectedItem?.toString() ?: "Abierta"
 
             if (titulo.isBlank() || descripcion.isBlank()) {
-                showBanner("El título y la descripción son obligatorios.")
+                showBanner("El titulo y la descripcion son obligatorios.")
                 return@setOnClickListener
             }
 
@@ -219,7 +219,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun confirmDelete(item: IncidenciaDto) {
         MaterialAlertDialogBuilder(this)
-            .setTitle("Confirmar eliminación")
+            .setTitle("Confirmar eliminacion")
             .setMessage("¿Deseas eliminar la incidencia \"${item.titulo}\"?")
             .setNegativeButton("Cancelar", null)
             .setPositiveButton("Eliminar") { _, _ ->
@@ -246,10 +246,10 @@ class MainActivity : AppCompatActivity() {
                 tokenManager.clearSession()
                 clearForm()
                 showLoginSection()
-                showBanner("Sesión inválida o expirada (401). Inicia sesión nuevamente.")
+                showBanner("Sesion invalida o expirada (401). Inicia sesion nuevamente.")
             }
-            is ApiResult.ValidationError -> showBanner("Validación: ${result.message}")
-            is ApiResult.NetworkError -> showBanner("Error de conexión: ${result.message}")
+            is ApiResult.ValidationError -> showBanner("Validacion: ${result.message}")
+            is ApiResult.NetworkError -> showBanner("Error de conexion: ${result.message}")
             is ApiResult.HttpError -> showBanner(result.message)
             is ApiResult.Success -> Unit
         }

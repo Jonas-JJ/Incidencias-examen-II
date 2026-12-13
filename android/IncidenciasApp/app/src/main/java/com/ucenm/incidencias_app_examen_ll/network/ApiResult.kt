@@ -1,4 +1,4 @@
-﻿package com.example.incidenciasapp.network
+﻿package com.ucenm.incidencias_app_examen_ll.network
 
 import retrofit2.Response
 import java.io.IOException
@@ -23,13 +23,13 @@ suspend fun <T> safeApiCall(call: suspend () -> Response<T>): ApiResult<T> {
             response.code() == 401 -> ApiResult.SessionExpired
             response.code() == 400 -> {
                 val errText = response.errorBody()?.string().orEmpty()
-                ApiResult.ValidationError(errText.ifBlank { "Datos inválidos (400)." })
+                ApiResult.ValidationError(errText.ifBlank { "Datos invalidos (400)." })
             }
             response.code() == 404 -> ApiResult.HttpError(404, "Recurso no encontrado (404).")
             else -> ApiResult.HttpError(response.code(), "Error HTTP ${response.code()}.")
         }
     } catch (_: IOException) {
-        ApiResult.NetworkError("Sin conexión con el servidor. Verifica la URL y la red.")
+        ApiResult.NetworkError("Sin conexion con el servidor. Verifica la URL y la red.")
     } catch (e: Exception) {
         ApiResult.NetworkError("Error inesperado: ${e.localizedMessage ?: "desconocido"}")
     }
