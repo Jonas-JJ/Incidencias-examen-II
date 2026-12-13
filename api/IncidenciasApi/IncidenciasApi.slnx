@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="IncidenciasApi.Application/IncidenciasApi.Application.csproj" />
+  <Project Path="IncidenciasApi.Domain/IncidenciasApi.Domain.csproj" />
+  <Project Path="IncidenciasApi.Infrastructure/IncidenciasApi.Infrastructure.csproj" />
+  <Project Path="IncidenciasApi.Presentation/IncidenciasApi.Presentation.csproj" />
+</Solution>
